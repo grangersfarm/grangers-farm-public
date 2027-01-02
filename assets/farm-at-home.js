@@ -36,3 +36,12 @@
   dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
   dialog.addEventListener('close', () => { player.replaceChildren(); trigger?.focus({preventScroll:true}); });
 })();
+
+// Open the complete story only when requested, including direct story links.
+(() => {
+ const story=document.getElementById('our-story');
+ if (!story) return;
+ const openStory=()=>{if(location.hash==='#our-story')story.open=true;};
+ openStory();window.addEventListener('hashchange',openStory);
+ document.querySelectorAll('a[href="#our-story"]').forEach(a=>a.addEventListener('click',()=>{story.open=true;}));
+})();
